@@ -1,0 +1,71 @@
+local Library = loadstring(Game:HttpGet("https://raw.githubusercontent.com/bloodball/-back-ups-for-libs/main/wizard"))()
+
+-- Создаем окно с увеличенной шириной
+local PhantomForcesWindow = Library:NewWindow("Nikertix|scripts_tapok2", 500) -- 500 вместо стандартной ширины
+
+local AimSection = PhantomForcesWindow:NewSection("🎯 аимбот") 
+AimSection:CreateButton("аимбот", function() 
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/Xxtan31/Equinox-Hub/main/aimbot.lua", true))() 
+    print("аимбот активирован") 
+end)
+
+local HubSection = PhantomForcesWindow:NewSection("🚀 хаб") 
+HubSection:CreateButton("хаб", function() 
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/scripthubekitten/SCRIPTHUBV3/main/SCRIPTHUBV3", true))()
+    print("скрипт загружается") 
+end) 
+
+local TelekinesisSection = PhantomForcesWindow:NewSection("🧠 телекинез предмет") 
+TelekinesisSection:CreateButton("телекинез", function() 
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/randomstring0/Qwerty/refs/heads/main/qwerty11.lua", true))()
+    print("Телекинез активирован") 
+end)
+
+local InvisibilitySection = PhantomForcesWindow:NewSection("👻 невидимость") 
+InvisibilitySection:CreateButton("невидимость", function() 
+    loadstring(game:HttpGet('https://pastebin.com/raw/3Rnd9rHf', true))()
+    print("Невидимость активирована") 
+end)
+
+-- 🌀 ФЛИНГ
+local FlingSection = PhantomForcesWindow:NewSection("🌀 флинг") 
+FlingSection:CreateButton("флинг", function() 
+    loadstring(game:HttpGet("https://paste.ee/r/NTtmf", true))("T.me/AvtorScripts")
+    print("Флинг активирован") 
+end)
+
+-- 🎮 УНИВЕРСАЛЬНЫЕ СКРИПТЫ
+local UniversalSection = PhantomForcesWindow:NewSection("🎮 универсальные")
+UniversalSection:CreateButton("Infinite Yield", function()
+    loadstring(game:HttpGet('https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source', true))()
+    print("Infinite Yield загружен")
+end)
+
+-- 🛠️ УТИЛИТЫ
+local UtilSection = PhantomForcesWindow:NewSection("🛠️ утилиты")
+UtilSection:CreateButton("Скорость", function()
+    local player = game.Players.LocalPlayer
+    if player.Character and player.Character:FindFirstChild("Humanoid") then
+        player.Character.Humanoid.WalkSpeed = 50
+        print("Скорость увеличена до 50")
+    else
+        print("Ошибка: Персонаж не найден")
+    end
+end)
+
+UtilSection:CreateButton("Сквозь стены", function()
+    local noclip = false
+    game:GetService("RunService").Stepped:Connect(function()
+        if noclip then
+            if game.Players.LocalPlayer.Character then
+                for _, v in pairs(game.Players.LocalPlayer.Character:GetDescendants()) do
+                    if v:IsA("BasePart") then
+                        v.CanCollide = false
+                    end
+                end
+            end
+        end
+    end)
+    noclip = true
+    print("Noclip активирован")
+end)
